@@ -1,0 +1,412 @@
+/**
+ * @name Clouds
+ * @description A beautiful theme for discord clients.
+ * @authorOfEdit dannyluvvv
+ * @website https://github.io
+ * @version 1.0.0
+ * @updateUrl https://github.com
+ */
+
+@import url(https://githubusercontent.com);
+
+/* =========================================
+   SIDEBAR & PANELS
+   ========================================= */
+
+/* Server & Channel Sidebar */
+#app-mount [class*="sidebar_"] {
+  background-color: rgba(var(--transparencycolor), 0);
+}
+
+/* Account & Voice Control Panels */
+#app-mount [class*="panels_"],
+.theme-dark [class*="panels_"] {
+  background-color: rgba(var(--transparencycolor), 0);
+  box-shadow: var(--defaultshadowbottom);
+  margin: 0;
+}
+
+[class*="panels_"] > *:not(:empty) ~ *:not(:empty) {
+  border-top: 5px solid rgba(var(--transparencycolor), 0.2);
+}
+
+/* Account/VC Interactable Bar */
+[class*="panels_"] [class*="container_"] {
+  height: var(--message-bar-height);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  margin-bottom: 0;
+}
+
+/* Account/VC Action Buttons */
+[class*="panels_"] [class*="button_"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 3px;
+  padding-top: 0;
+  justify-content: space-between;
+}
+
+/* =========================================
+   HEADERS & SEARCH BARS
+   ========================================= */
+
+/* Top Chat Header */
+[class*="container_"][class*="themed_"] {
+  box-shadow: var(--defaultshadowtop);
+  background-color: var(--background-primary);
+  padding: 10px;
+  height: var(--message-bar-height);
+}
+
+/* Server Title Header */
+[class*="header_"] {
+  box-shadow: var(--defaultshadowtop);
+  height: var(--message-bar-height);
+  padding: 0 5px;
+  background-color: var(--background-primary);
+}
+
+[class*="primaryInfo_"] {
+  padding: 18px;
+}
+
+/* Header Search Bar */
+[class*="searchBar_"] {
+  padding: 0 5px;
+}
+
+/* Group/DM List Search Bar */
+[class*="privateChannels_"] [class*="searchBar_"] {
+  position: relative;
+  z-index: 2;
+  background-color: var(--background-primary);
+  flex: 0 0 auto;
+  padding: 0 10px;
+  height: var(--message-bar-height);
+  display: flex;
+  align-items: center;
+  box-shadow: var(--defaultshadowtop);
+}
+
+/* =========================================
+   CHAT & MESSAGES
+   ========================================= */
+
+/* Message Transparency */
+[class*="message_"],
+[class*="messagesWrapper_"] [class*="wrapper_"],
+[class*="messageGroupCozy_"] {
+  background-color: rgba(var(--transparencycolor), var(--messagetransparency)) !important;
+  contain: unset;
+}
+
+[class*="cozy_"][class*="wrapper_"] {
+  padding-left: 72px;
+  background: rgba(var(--transparencycolor), 0.2);
+}
+
+/* Ephemeral & Replying Messages */
+[class*="message_"][class*="ephemeral_"],
+[class*="message_"][class*="replying_"] {
+  background-image: var(--transparencyalpha);
+}
+
+/* Chat Bubble Pointer */
+[class*="cozy_"] [class*="header_"]::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: -32px;
+  border: 0 solid transparent;
+  border-right: 12px solid rgba(var(--transparencycolor), var(--messagetransparency));
+}
+
+/* Square Avatars */
+[class*="avatar_"] {
+  position: relative;
+  left: 0;
+  margin-top: calc(4px - 0.125rem);
+  width: 40px;
+  height: 40px;
+  border-radius: 0%;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  flex: 0 0 auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Date & Unread Dividers */
+[class*="divider_"][class*="hasContent_"] {
+  border-width: calc(1px * (1 - var(--usechatbubbles)));
+}
+
+.group-spacing-16 [class*="divider_"][class*="hasContent_"] {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+[class*="divider_"][class*="hasContent_"]::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  bottom: -0.6rem;
+  right: -0.2rem;
+  left: 0;
+  background: rgba(var(--transparencycolor), calc(var(--messagetransparency) * 0.5));
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+[class*="content_"][class*="divider_"] {
+  position: absolute;
+  background-color: rgba(var(--transparencycolor), 0.99);
+  padding: 5px;
+  width: fit-content;
+  text-align: center;
+}
+
+/* Jump to Present Bar */
+[class*="jumpToPresentBar_"] {
+  bottom: 1px;
+  border-radius: 8px;
+  background-color: var(--background-accent);
+  overflow: hidden;
+  opacity: 0.95;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+[class*="barBase_"] {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  min-height: 24px;
+  text-transform: capitalize;
+  transition: opacity 0.15s;
+  opacity: 0.95;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 100, 255, 0.95);
+}
+
+/* Message Input Bar */
+[class*="form_"] {
+  background: transparent;
+  margin-right: -26.5pc;
+  margin-left: -240px;
+  padding: 0 27.5pc 0 250px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: var(--defaultshadowbottom);
+  height: auto;
+  flex: 0 0 auto;
+}
+
+[class*="channelTextArea_"] {
+  margin: 10px;
+}
+
+[class*="attachedBars_"] {
+  background: var(--transparencyalpha);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+[class*="scrollerSpacer_"] {
+  display: block;
+  height: 16px;
+  width: 100%;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+/* =========================================
+   MEMBERS LIST & PROFILES
+   ========================================= */
+
+[class*="membersWrap_"] {
+  background-color: rgba(var(--transparencycolor), var(--memberlisttransparency));
+  box-shadow: 0 65px 0 rgba(var(--transparencycolor), 0.2);
+  height: 100%;
+}
+
+[class*="members_"] {
+  width: 240px;
+  padding: 0 0 20px 0;
+  flex: 0 0 auto;
+  height: calc(100% - var(--message-bar-height));
+  overflow: hidden scroll;
+}
+
+/* User Profile Popouts & Panels */
+[class*="profileColors_"] {
+  --profile-body-background-color: rgba(0, 0, 0, 0.4) !important;
+  --profile-body-divider-color: var(--transparencyalpha) !important;
+  --profile-body-divider-opacity: 1 !important;
+}
+
+[class*="profilePanel_"] {
+  margin-bottom: 0;
+  z-index: 1;
+}
+
+[class*="userPanelInnerThemed_"] {
+  background: linear-gradient(var(--profile-gradient-primary-color), var(--profile-gradient-secondary-color));
+}
+
+/* =========================================
+   EMOJI PICKER & MISC
+   ========================================= */
+
+[class*="emojiPicker_"] {
+  background-color: var(--background-secondary);
+  border-radius: var(--custom-emoji-picker-border-radius);
+  box-shadow: var(--elevation-stroke), var(--elevation-high);
+  display: grid;
+  grid-template-columns: 48px auto;
+  grid-template-rows: auto 1fr auto;
+  height: var(--custom-emoji-picker-constants-emoji-picker-height);
+  overflow: hidden;
+  width: var(--custom-emoji-picker-constants-min-emoji-picker-width);
+}
+
+[class*="contentWrapper_"] {
+  background-color: var(--background-secondary);
+  border-radius: 8px;
+  box-shadow: var(--elevation-stroke), var(--elevation-high);
+  box-sizing: border-box;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: 24px auto;
+  row-gap: 8px;
+  height: 100%;
+  overflow: hidden;
+  padding-top: 16px;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
+
+[class*="drawerSizingWrapper_"] {
+  height: 99%;
+  max-width: 100%;
+  pointer-events: all;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
+[class*="unicodeShortcut_"] {
+  align-items: center;
+  background: inherit;
+  color: var(--interactive-normal);
+  cursor: pointer;
+  bottom: 0;
+  display: flex;
+  height: var(--custom-emoji-picker-constants-unicode-category-shortcut-height);
+  justify-content: center;
+  left: 0;
+  opacity: 1;
+  position: absolute;
+  transition: opacity 0.1s, transform 0.1s;
+  width: 100%;
+}
+
+[class*="layer_"]:nth-child(1),
+[class*="withLayer_"]:nth-child(1) {
+  z-index: 0;
+}
+
+[class*="managedReactiveScroller_"] {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+[class*="separator_"] {
+  box-sizing: border-box;
+  margin: 5px;
+  border-bottom: 1px solid var(--background-modifier-accent);
+}
+
+/* =========================================
+   THEME VARIABLES
+   ========================================= */
+
+:root {
+  /* Transparency & Layout */
+  --transparencycolor: 5, 0, 0;
+  --transparencyalpha: 0.55;
+  --messagetransparency: 0.0;
+  --guildchanneltransparency: 0.2;
+  --chatinputtransparency: 0.0;
+  --memberlisttransparency: 0.0;
+  --message-bar-height: 4pc;
+  --voicemicmute-bar-height: var(--message-bar-height);
+
+  /* Backgrounds */
+  --input-background: rgba(var(--transparencycolor), 0.1);
+  --channeltextarea-background: rgba(var(--transparencycolor), 0.1);
+  --background-accent: rgba(var(--transparencycolor), 0.5);
+  --background-primary: rgba(var(--transparencycolor), 0.2);
+  --background-secondary: rgba(var(--transparencycolor), 0.2);
+  --background-secondary-alt: rgba(var(--transparencycolor), 0.2);
+  --background-tertiary: rgba(var(--transparencycolor), 0.2);
+  --background-floating: rgba(var(--transparencycolor), 0.2);
+  --background-mobile-primary: rgba(var(--transparencycolor), 0.2);
+  --background-mobile-secondary: rgba(var(--transparencycolor), 0.2);
+  --background-modifier-accent: rgba(var(--textbrightest), 0.05);
+  --background-message-automod: rgba(var(--dangercolor), 0.05);
+  --background-message-automod-hover: rgba(var(--dangercolor), 0.2);
+
+  /* Accents & Status Colors */
+  --logo-primary: rgb(var(--textbrightest));
+  --successcolor: 91, 164, 94;
+  --warningcolor: 205, 25, 70;
+  --dangercolor: 255, 10, 150;
+  --accentcolor: 200, 100, 185, 0.6;
+  --accentcolor2: 156, 109, 180, 1;
+  --mentioncolor: 255, 50, 100;
+  --linkcolor: 255, 155, 255;
+
+  /* Typography & Icons */
+  --font: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --textshadow: purple;
+  --settingsicons: 1;
+  --settingsiconsgap: 0;
+
+  /* Wallpaper & Blur */
+Use code with caution.
+--background: url(github.com);
+--backgroundposition: center;
+--backgroundsize: cover;
+--backgroundblur: 5;
+--popout: var(--background);
+--popoutposition: var(--backgroundposition);
+--popoutsize: var(--backgroundsize);
+--popoutblur: var(--backgroundblur);
+--backdrop: rgba(0, 0, 0, 0.6);
+--backdropposition: center;
+--backdropsize: cover;
+--backdropblur: 5;
+/* Text Colors */
+--textbrightest: 255, 255, 255;
+--textbrighter: 238, 200, 238;
+--textbright: 237, 200, 237;
+--textdark: 194, 157, 174;
+--textdarker: 145, 133, 138;
+--textdarkest: 145, 133, 138;
+/* Shadows */
+--defaultshadowbottom: 0 1px 50px rgba(var(--transparencycolor), 0.2), 0 1.5px 50px rgba(var(--transparencycolor), 0.2), 0 2px 50px rgba(var(--transparencycolor), 0.4);
+--defaultshadowtop: 0 -1px 50px rgba(var(--transparencycolor), 0.2), 0 -1.5px 50px rgba(var(--transparencycolor), 0.2), 0 -2px 50px rgba(var(--transparencycolor), 0.4);
+/* Hide Update Notice */
+--version: none;
+}
