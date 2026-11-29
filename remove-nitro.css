@@ -1,0 +1,31 @@
+/**
+ * @name Remove Nitro Button
+ * @author evrst00
+ * @version 1.0.0
+ * @description A small CSS tweak to remove the pesky nitro button.
+ * @source https://github.com/dannyluvvv/customedit-basicbackground
+*/
+
+/*
+  [aria-label="Apps"] {
+    display:none
+  }
+  [aria-label="Open sticker picker"] {
+    display:none
+  }
+  [id="channel-attach-THREAD"] {
+    display:none
+  }
+  div[class^="channelAppLauncher"] {
+    display:none
+  }
+*/
+
+/* Nitro */
+  [aria-label="Send a gift"] {
+    display:none
+  }
+  [aria-label="Boost this server"] {
+    display:none
+  }
+ 
